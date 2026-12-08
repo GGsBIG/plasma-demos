@@ -38,8 +38,8 @@ const SENTINEL: Head = {
   lead: <>在 kernel 層看見容器實際執行的程式：異常程式當下終止、可疑 Pod 一鍵隔離，每個操作都留下稽核紀錄。</>,
 }
 const K8S: Head = {
-  key: "k8s", tab: "為什麼 K8s", lines: ["流量暴增", "自動接住"],
-  lead: <>匯率暴衝、雙 11、演唱會開賣：同一波爆量，Monolith 整個倒下，Kubernetes 幾秒內自動擴充接住。</>,
+  key: "k8s", tab: "為什麼 K8s", lines: ["Kubernetes", "一張圖看懂"],
+  lead: <>請求怎麼進來、爆量時自動擴充、Pod 掛了自動補、新版不停機上線、統一監控：一張立體架構圖，分五個流程看。</>,
 }
 const TECH: Head = {
   key: "tech", tab: "技術人員", lines: ["Plasma 元件", "逐一說明"],
