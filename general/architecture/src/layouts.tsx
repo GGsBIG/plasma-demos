@@ -49,14 +49,14 @@ export function desktop(): Layout {
 
   // 平台
   nodes.push({ id: "platform", ph: [], ctx: true, el: <Platform r={{ x: 400, y: 70, w: 800, h: 730 }} tag={[400, 52]} /> })
-  nodes.push({ id: "ws", ph: [], ctx: true, el: <WorkspaceStack r={{ x: 430, y: 118, w: 500, h: 320 }} off={10} /> })
+  nodes.push({ id: "ws", ph: ["connect", "ask", "share"], ctx: true, el: <WorkspaceStack r={{ x: 430, y: 118, w: 500, h: 320 }} off={10} /> })
   nodes.push({ id: "views", ph: ["connect", "ask", "share"], el: <Views r={{ x: 442, y: 150, w: 313, h: 132 }} /> })
   nodes.push({ id: "sql", ph: ["connect"], el: <SqlPlayground r={{ x: 768, y: 150, w: 150, h: 132 }} /> })
   nodes.push({ id: "blueprint", ph: ["share"], el: <Blueprint r={{ x: 442, y: 294, w: 150, h: 132 }} /> })
   nodes.push({ id: "atomic", ph: [], el: <Atomic r={{ x: 605, y: 294, w: 150, h: 132 }} /> })
   nodes.push({ id: "sched", ph: ["share"], el: <Scheduler r={{ x: 768, y: 294, w: 150, h: 132 }} /> })
   nodes.push({ id: "engine", ph: ["connect", "ask"], el: <Engine r={{ x: 430, y: 476, w: 500, h: 144 }} cols={5} /> })
-  nodes.push({ id: "iceberg", ph: ["cdc", "ask", "share"], el: <Iceberg r={{ x: 430, y: 650, w: 500, h: 130 }} /> })
+  nodes.push({ id: "iceberg", ph: ["cdc", "ask"], el: <Iceberg r={{ x: 430, y: 650, w: 500, h: 130 }} /> })
   nodes.push({ id: "kb", ph: ["docs", "ask"], el: <Knowledge r={{ x: 970, y: 120, w: 190, h: 210 }} /> })
   nodes.push({ id: "catalog", ph: ["share"], el: <Catalog r={{ x: 970, y: 358, w: 190, h: 142 }} /> })
   nodes.push({ id: "gov", ph: ["share"], el: <Governance r={{ x: 970, y: 574, w: 190, h: 100 }} /> })
@@ -97,7 +97,7 @@ export function desktop(): Layout {
   wires.push({ id: "docs-2", pts: [[275, 754], [275, 740]], ph: ["docs"], n: ["doc-2", "kb"] })
   // AI 提問:方向一律從 AI 往內,回程由動畫反轉
   wires.push({ id: "ai-mcp", pts: [[1300, 196], [1212, 196]], ph: ["ask"], n: ["ai", "p-mcp"], label: { text: "MCP", x: 1256, y: 189, anchor: "middle" } })
-  wires.push({ id: "mcp-views", pts: [[1188, 196], [1176, 196], [1176, 84], [600, 84], [600, 150]], ph: ["ask"], n: ["p-mcp", "views"] })
+  wires.push({ id: "mcp-views", pts: [[1188, 196], [1176, 196], [1176, 84], [600, 84], [600, 118]], ph: ["ask"], n: ["p-mcp", "ws", "views"] })
   wires.push({ id: "mcp-kb", pts: [[1188, 230], [1160, 230]], ph: ["ask"], n: ["p-mcp", "kb"] })
   wires.push({ id: "views-engine", pts: [[600, 438], [600, 476]], ph: ["connect", "ask"], n: ["views", "engine"] })
   wires.push({ id: "engine-ice", pts: [[680, 620], [680, 650]], ph: ["ask"], n: ["engine", "iceberg"] })
@@ -107,7 +107,7 @@ export function desktop(): Layout {
   wires.push({ id: "port-other", pts: [[1212, 430], [1300, 430]], ph: ["share"], n: ["p-product", "other"], arrow: true, label: [{ text: "DATA", x: 1256, y: 423, anchor: "middle" }, { text: "PRODUCT", x: 1256, y: 444, anchor: "middle" }] })
   wires.push({ id: "ws-access", pts: [[930, 344], [1176, 344], [1176, 545], [1188, 545]], ph: ["share"], n: ["ws", "views", "p-access"] })
   wires.push({ id: "access-bi", pts: [[1212, 545], [1300, 545]], ph: ["share"], n: ["p-access", "bi"], arrow: true, label: [{ text: "API KEY", x: 1256, y: 538, anchor: "middle" }, { text: "SIGNED URL", x: 1256, y: 559, anchor: "middle" }] })
-  wires.push({ id: "ice-export", pts: [[930, 720], [1188, 720]], ph: ["share"], n: ["iceberg", "p-export"] })
+  wires.push({ id: "ws-export", pts: [[930, 425], [950, 425], [950, 720], [1188, 720]], ph: ["share"], n: ["ws", "blueprint", "p-export"] })
   wires.push({ id: "export-target", pts: [[1212, 720], [1360, 720]], ph: ["share"], n: ["p-export", "target"], arrow: true, label: { text: "EXPORT JOB", x: 1256, y: 713, anchor: "middle" } })
   wires.push({ id: "ice-s3", pts: [[880, 780], [880, 818]], ph: ["cdc"], n: ["iceberg", "s3"] })
 
@@ -130,14 +130,14 @@ export function mobile(): Layout {
   DOCS.forEach((d, i) => nodes.push({ id: `doc-${i}`, ph: ["docs"], el: <Doc x={268} y={50 + i * 110} w={56} h={66} label={d.label} kind={d.kind} /> }))
 
   nodes.push({ id: "platform", ph: [], ctx: true, el: <Platform r={{ x: 6, y: 488, w: 408, h: 1252 }} tag={[200, 470]} /> })
-  nodes.push({ id: "ws", ph: [], ctx: true, el: <WorkspaceStack r={{ x: 44, y: 528, w: 312, h: 384 }} off={8} /> })
+  nodes.push({ id: "ws", ph: ["connect", "ask", "share"], ctx: true, el: <WorkspaceStack r={{ x: 44, y: 528, w: 312, h: 384 }} off={8} /> })
   nodes.push({ id: "views", ph: ["connect", "ask", "share"], el: <Views r={{ x: 54, y: 562, w: 292, h: 118 }} /> })
   nodes.push({ id: "sql", ph: ["connect"], el: <SqlPlayground r={{ x: 54, y: 690, w: 141, h: 100 }} /> })
   nodes.push({ id: "blueprint", ph: ["share"], el: <Blueprint r={{ x: 205, y: 690, w: 141, h: 100 }} /> })
   nodes.push({ id: "atomic", ph: [], el: <Atomic r={{ x: 54, y: 800, w: 141, h: 100 }} /> })
   nodes.push({ id: "sched", ph: ["share"], el: <Scheduler r={{ x: 205, y: 800, w: 141, h: 100 }} /> })
   nodes.push({ id: "engine", ph: ["connect", "ask"], el: <Engine r={{ x: 44, y: 944, w: 328, h: 130 }} cols={4} /> })
-  nodes.push({ id: "iceberg", ph: ["cdc", "ask", "share"], el: <Iceberg r={{ x: 44, y: 1106, w: 328, h: 130 }} /> })
+  nodes.push({ id: "iceberg", ph: ["cdc", "ask"], el: <Iceberg r={{ x: 44, y: 1106, w: 328, h: 130 }} /> })
   nodes.push({ id: "gov", ph: ["share"], el: <Governance r={{ x: 44, y: 1266, w: 328, h: 96 }} /> })
   nodes.push({ id: "kb", ph: ["docs", "ask"], el: <Knowledge r={{ x: 44, y: 1404, w: 328, h: 140 }} /> })
   nodes.push({ id: "catalog", ph: ["share"], el: <Catalog r={{ x: 44, y: 1572, w: 328, h: 122 }} /> })
@@ -170,7 +170,7 @@ export function mobile(): Layout {
   wires.push({ id: "docs-2", pts: [[324, 300], [382, 300]], ph: ["docs"], n: ["doc-2", "kb"] })
 
   wires.push({ id: "ai-mcp", pts: [[90, 1790], [90, 1748]], ph: ["ask"], n: ["ai", "p-mcp"], label: { text: "MCP", x: 96, y: 1773, anchor: "start" } })
-  wires.push({ id: "mcp-views", pts: [[90, 1732], [90, 1704], [390, 1704], [390, 620], [356, 620]], ph: ["ask"], n: ["p-mcp", "views"] })
+  wires.push({ id: "mcp-views", pts: [[90, 1732], [90, 1704], [390, 1704], [390, 620], [356, 620]], ph: ["ask"], n: ["p-mcp", "ws", "views"] })
   wires.push({ id: "mcp-kb", pts: [[390, 1500], [372, 1500]], ph: ["ask"], n: ["p-mcp", "kb"] })
   wires.push({ id: "views-engine", pts: [[200, 912], [200, 944]], ph: ["connect", "ask"], n: ["views", "engine"] })
   wires.push({ id: "engine-ice", pts: [[200, 1074], [200, 1106]], ph: ["ask"], n: ["engine", "iceberg"] })
@@ -180,7 +180,7 @@ export function mobile(): Layout {
   wires.push({ id: "port-other", pts: [[170, 1748], [170, 1760], [300, 1760], [300, 1790]], ph: ["share"], n: ["p-product", "other"], arrow: true, label: { text: "DATA PRODUCT", x: 176, y: 1776, anchor: "start" } })
   wires.push({ id: "ws-access", pts: [[356, 860], [398, 860], [398, 1712], [250, 1712], [250, 1732]], ph: ["share"], n: ["ws", "views", "p-access"] })
   wires.push({ id: "access-bi", pts: [[250, 1748], [250, 1786], [210, 1786], [210, 2000], [204, 2000]], ph: ["share"], n: ["p-access", "bi"], arrow: true })
-  wires.push({ id: "ice-export", pts: [[372, 1200], [406, 1200], [406, 1720], [330, 1720], [330, 1732]], ph: ["share"], n: ["iceberg", "p-export"] })
+  wires.push({ id: "ws-export", pts: [[356, 884], [406, 884], [406, 1720], [330, 1720], [330, 1732]], ph: ["share"], n: ["ws", "blueprint", "p-export"] })
   wires.push({ id: "export-target", pts: [[330, 1748], [330, 1762], [410, 1762], [410, 1990], [365, 1990]], ph: ["share"], n: ["p-export", "target"], arrow: true, label: { text: "EXPORT JOB", x: 338, y: 1758, anchor: "start" } })
 
   return { w: 420, h: 2224, nodes, wires }
