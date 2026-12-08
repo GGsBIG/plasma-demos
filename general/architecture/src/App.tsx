@@ -7,7 +7,7 @@ const HOME = { href: "../#architecture", label: "回到 Demo 首頁" }
 
 const PHASES: { k: Ph; t: string }[] = [
   { k: "connect", t: "唯讀連線，直接查來源" },
-  { k: "cdc", t: "CDC 持續同步進資料湖" },
+  { k: "cdc", t: "Batch／CDC 同步進資料湖" },
   { k: "docs", t: "文件整理成知識" },
   { k: "ask", t: "AI 透過 MCP 提問" },
   { k: "share", t: "發布給各方取用" },
