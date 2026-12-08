@@ -40,12 +40,12 @@ button[aria-pressed="true"] .track { background: var(--red); }
 .s3 { stroke-width: 0.6; stroke-opacity: 0.62; }
 .hid { stroke-dasharray: 3 2.5; stroke-linecap: butt; }
 .redfill { fill: var(--red); }
+.hatchline { stroke: var(--ink); stroke-width: 0.7; stroke-opacity: 0.55; }
+.hatchline.red { stroke: var(--red); stroke-opacity: 0.9; }
 .dot { fill: var(--ink); }
 .grid-minor { fill: none; stroke: var(--ink); stroke-width: 0.4; stroke-opacity: 0.045; }
 .grid-major { fill: none; stroke: var(--ink); stroke-width: 0.5; stroke-opacity: 0.08; }
 .arrhead { fill: none; stroke: var(--ink); stroke-width: 1.3; }
-.iso .face { stroke-linejoin: round; }
-.iso .hatch { stroke-opacity: 0.38; }
 .slot { stroke-opacity: 0.5; }
 .face { transition: stroke 240ms var(--ease); }
 
@@ -57,109 +57,83 @@ button[aria-pressed="true"] .track { background: var(--red); }
 /* 接線標籤與說明:要讀的小字 */
 .dg .lab { font-size: 10.5px; letter-spacing: 0.08em; fill-opacity: 0.85; }
 .dg .tb { font-size: 22px; font-weight: 800; letter-spacing: 0.2em; }
-.dg .ver { font-weight: 700; fill-opacity: 0.8; }
+.dg .ver { font-weight: 700; }
+.dg .num { font-size: 22px; font-weight: 700; letter-spacing: 0.01em; }
+.dg .big { font-size: 34px; font-weight: 750; letter-spacing: -0.01em; }
+.dg .warn { fill: var(--red); fill-opacity: 1; }
 
 /* ---------- 小方塊 ---------- */
 .mark { fill: var(--paper); stroke: var(--ink); stroke-width: 1; transition: fill 240ms var(--ease), stroke 240ms var(--ease); }
 
-/* ---------- 開場:每個元件由左往右畫出來,接線沿路徑描出來 ---------- */
-.node { animation: wipe 0.9s var(--ease) backwards; }
+/* ---------- 換場景時:每個元件由左往右畫出來,接線沿路徑描出來 ---------- */
+.node { animation: wipe 0.6s var(--ease) backwards; }
 @keyframes wipe {
   from { clip-path: inset(-14px calc(100% + 16px) -14px -14px); }
   to { clip-path: inset(-14px -14px -14px -14px); }
 }
-.wire .base { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-dasharray: 1 1; stroke-dashoffset: 0; animation: drawin 1.1s var(--ease) backwards; transition: stroke-width 200ms var(--ease); }
-.wire .wl, .jdot { animation: appear 0.5s linear backwards; }
+.wire .base { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-dasharray: 1 1; stroke-dashoffset: 0; animation: drawin 0.8s var(--ease) backwards; transition: stroke-width 200ms var(--ease); }
+.wire .wl, .jdot { animation: appear 0.4s linear 1.2s backwards; }
 .jdot { fill: var(--ink); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes drawin { from { stroke-dashoffset: 1; } }
 @keyframes appear { from { opacity: 0; } }
-
-/* 選了某個流程:不相關的元件與接線淡成灰白,外框容器保留一點輪廓 */
-.node, .wire, .jdot { transition: opacity 450ms var(--ease); }
-.node.dim, .wire.dim, .jdot.dim { opacity: 0.13; }
-.node.ctx.dim { opacity: 0.35; }
 
 /* 滑鼠移到元件上:相連的線加粗 */
 .wire.hl .base { stroke-width: 2.4; }
 
 /* ---------- 資料流動:紅色短線沿接線移動 ---------- */
 .flow { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-dasharray: 7 17; stroke-linecap: butt; opacity: 0; transition: opacity 300ms linear; pointer-events: none; }
-.iso .flow { stroke-dasharray: 9 21; }
 @keyframes run { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
-@keyframes run2 { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
-.ph-route .w-route .flow,
-.ph-scale .w-scale .flow,
-.ph-heal .w-heal .flow,
-.ph-deploy .w-deploy .flow,
-.ph-ops .w-ops .flow { opacity: 1; animation: run 0.55s linear infinite; }
-.iso.ph-route .w-route .flow,
-.iso.ph-scale .w-scale .flow,
-.iso.ph-heal .w-heal .flow,
-.iso.ph-deploy .w-deploy .flow,
-.iso.ph-ops .w-ops .flow { animation-name: run2; }
+@keyframes run2 { from { stroke-dashoffset: 14; } to { stroke-dashoffset: 0; } }
+.wire.on .flow { opacity: 1; animation: run 0.55s linear infinite; }
 /* 爆量:紅色短線變密、跑得更快 */
-.ph-scale .w-route.w-scale .flow { stroke-dasharray: 6 8; animation-duration: 0.28s; }
+.wire.on.hot .flow { stroke-dasharray: 6 8; animation: run2 0.28s linear infinite; }
 
-/* 進行中的段落:相關元件的小方塊轉紅 */
-.ph-route .lit-route .mark,
-.ph-scale .lit-scale .mark,
-.ph-heal .lit-heal .mark,
-.ph-deploy .lit-deploy .mark,
-.ph-ops .lit-ops .mark { fill: var(--red); stroke: var(--red); }
-.ph-route .lit-route .glyph,
-.ph-scale .lit-scale .glyph,
-.ph-deploy .lit-deploy .glyph { stroke: var(--red); }
+/* ---------- 正在發生的事:小方塊轉紅、那一列描紅 ---------- */
+.lit > .mark { fill: var(--red); stroke: var(--red); }
+.row .rowbox { transition: stroke 200ms var(--ease); }
+.row.on .rowbox { stroke: var(--red); stroke-width: 1.4; stroke-opacity: 1; }
+.rowdot { fill: var(--paper); stroke: var(--ink); stroke-width: 0.8; }
+.row.on .rowdot { fill: var(--red); stroke: var(--red); }
+.row.on .imgline { fill: var(--red); }
+.step-done .rowbox { fill: url(#hatch); }
+
+/* 圖表 */
+.redline { fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linejoin: round; }
+.reddot { fill: var(--red); }
+.cpubar { fill: url(#hatch); transition: width 500ms var(--ease); }
+.cpubar.over { fill: url(#hatchred); }
+.seg.full { fill: url(#hatch); }
 
 /* ---------- Pod ---------- */
-.pod .v2 { opacity: 0; }
-.ph-deploy .pod .v2 { fill: var(--red); fill-opacity: 1; }
-.pod.extra, .pod.respawn { opacity: 0; }
-.xmark { fill: none; stroke: var(--red); stroke-width: 2; opacity: 0; }
+.pod { animation: podin 0.45s var(--ease) backwards; }
+@keyframes podin { from { opacity: 0; transform: translateY(-8px); } }
+.st-hit .face, .st-new .face, .st-start .face { stroke: var(--red); }
+.st-hit .ver, .st-new .ver { fill: var(--red); }
+.st-start .face { stroke-dasharray: 4 3; }
+.st-start text { fill-opacity: 0.55; }
+.st-crash .face { stroke-opacity: 0.45; }
+.st-crash text { fill-opacity: 0.35; }
+.xmark { fill: none; stroke: var(--red); stroke-width: 2.2; }
+.face { transition: stroke 200ms var(--ease); }
 
-/* 01 請求:流量輪流落到每個 Pod */
-.ph-route .pod.reg .face { animation: hit 2.7s linear infinite; animation-delay: calc(var(--i) * 0.3s); }
-@keyframes hit { 0%, 10% { stroke: var(--red); } 16%, 100% { stroke: var(--ink); } }
+/* Node 失聯:外框變虛線 */
+.nodebox.down > g > rect.s1 { stroke-dasharray: 7 4; }
 
-/* 02 擴充:空位上長出新的 Pod,過一陣子再縮回 */
-.ph-scale .pod.extra { animation: grow 8s var(--ease) infinite; animation-delay: calc(var(--k) * 0.3s); }
-.ph-scale .pod.extra .face { stroke: var(--red); }
-@keyframes grow {
-  0%, 6% { opacity: 0; transform: translateY(-16px); }
-  16%, 70% { opacity: 1; transform: none; }
-  80%, 100% { opacity: 0; transform: none; }
-}
+/* 心跳 */
+.beat { fill: var(--ink); animation: beat 1.2s ease-in-out infinite; }
+.hb.bad .beat { fill: var(--paper); stroke: var(--ink); stroke-width: 0.8; animation: none; opacity: 0.5; }
+@keyframes beat { 0%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
 
-/* 03 自動修復:一個 Pod 掛掉(紅叉),別台 Node 上補一個新的 */
-.ph-heal .pod.crash { animation: crash 7s linear infinite; }
-.ph-heal .pod.crash .xmark { animation: xon 7s linear infinite; }
-.ph-heal .pod.respawn { animation: respawn 7s var(--ease) infinite; }
-.ph-heal .pod.respawn .face { stroke: var(--red); }
-@keyframes crash { 0%, 14% { opacity: 1; } 22%, 44% { opacity: 0.6; } 50%, 96% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes xon { 0%, 14% { opacity: 0; } 18%, 46% { opacity: 1; } 50%, 100% { opacity: 0; } }
-@keyframes respawn {
-  0%, 54% { opacity: 0; transform: translateY(-16px); }
-  64%, 94% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
+/* 事件紀錄:最新一筆描紅 */
+.ev text { animation: appear 0.35s linear backwards; }
+.ev.last text { fill: var(--red); fill-opacity: 1; }
 
-/* 04 滾動更新:Pod 一個接一個從 v1 換成 v2 */
-.ph-deploy .pod.reg .v1 { animation: vout 9s linear infinite; animation-delay: calc(var(--i) * 0.45s); }
-.ph-deploy .pod.reg .v2 { animation: vin 9s linear infinite; animation-delay: calc(var(--i) * 0.45s); }
-.ph-deploy .pod.reg .face { animation: flash 9s linear infinite; animation-delay: calc(var(--i) * 0.45s); }
-@keyframes vin { 0%, 10% { opacity: 0; } 12%, 86% { opacity: 1; } 88%, 100% { opacity: 0; } }
-@keyframes vout { 0%, 10% { opacity: 1; } 12%, 86% { opacity: 0; } 88%, 100% { opacity: 1; } }
-@keyframes flash { 0%, 6% { stroke: var(--ink); } 9%, 18% { stroke: var(--red); } 26%, 100% { stroke: var(--ink); } }
-.ph-deploy .step { animation: stepon 1.8s linear infinite; animation-delay: calc(var(--i) * 0.6s); }
-@keyframes stepon { 0%, 30% { stroke: var(--red); } 34%, 100% { stroke: var(--ink); } }
-.ph-deploy .nd-reg .l2 .face { stroke: var(--red); }
-.ph-deploy .nd-reg rect.l2 { stroke: var(--red); }
-
-/* 05 維運:監控圖表畫出來、日誌一行行寫入、告警閃 */
-.ph-ops .chart { stroke: var(--red); stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw 1.6s var(--ease) forwards; }
-.ph-ops .logl { stroke-opacity: 0.9; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw 0.6s var(--ease) forwards; animation-delay: calc(0.6s + var(--i) * 0.25s); }
-.ph-ops .alert { stroke: var(--red); animation: blink 1s steps(2, jump-none) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
+/* 通知 */
+.notify { animation: appear 0.3s linear backwards; }
+.alert { transition: stroke 200ms var(--ease); }
+.row.on .alert { animation: blink 1s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: 0.2; } }
 
 /* ---------- 手機 ---------- */
 .now { display: none; }
@@ -181,14 +155,7 @@ button[aria-pressed="true"] .track { background: var(--red); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .node, .wire .base, .wire .wl, .jdot { animation: none !important; }
+  .node, .wire .base, .wire .wl, .jdot, .pod, .ev text, .notify { animation: none !important; }
   .wire .base { stroke-dashoffset: 0; }
-  .flow, .pod, .pod *, .step, .alert { animation: none !important; }
-  .chart, .logl { animation: none !important; stroke-dashoffset: 0 !important; }
-  /* 不動的時候,直接畫出各流程的結果 */
-  .ph-scale .pod.extra, .ph-heal .pod.respawn { opacity: 1; }
-  .ph-heal .pod.crash { opacity: 0.35; }
-  .ph-heal .pod.crash .xmark { opacity: 1; }
-  .ph-deploy .pod.reg .v1 { opacity: 0; }
-  .ph-deploy .pod.reg .v2 { opacity: 1; }
+  .flow, .beat, .alert { animation: none !important; }
 }

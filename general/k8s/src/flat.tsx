@@ -9,7 +9,6 @@ export function FPod({ x, y, kind, i = 0, k = 0 }: { x: number; y: number; kind:
       <rect x={x} y={y} width={PW} height={PH} className="ink s1 fw face" />
       <line x1={x + 5} x2={x + PW - 5} y1={y + 7} y2={y + 7} className="ink s3" />
       <text x={x + PW / 2} y={y + 23} className="m ver v1" textAnchor="middle">v1</text>
-      <text x={x + PW / 2} y={y + 23} className="m ver v2" textAnchor="middle">v2</text>
       {kind.includes("crash") && <path d={`M${x + 10} ${y + 10}L${x + 30} ${y + 28}M${x + 30} ${y + 10}L${x + 10} ${y + 28}`} className="xmark" />}
     </g>
   )

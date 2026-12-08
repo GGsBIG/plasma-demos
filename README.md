@@ -22,7 +22,7 @@ Brobridge Plasma 的業務展示 demo 合集。npm workspaces monorepo:照上線
 | `general/ops/` | `/demos/ops/` | Plasma 操作 demo;官網 bbg-web 的 `public/plasma-demo/` 也是它 | C Plasma UI 重播 |
 | `general/views/` | `/demos/views/` | View 與 Materialized View 圖解 | A 舊版等角捲動引擎 |
 | `general/sentinel/` | `/demos/sentinel/` | K8s Sentinel 情境 | A + C 混合 |
-| `general/k8s/` | `/demos/k8s/` | 「為什麼需要 Kubernetes」架構圖(等角工程藍圖,五個流程) | 獨立 |
+| `general/k8s/` | `/demos/k8s/` | 「為什麼需要 Kubernetes」架構圖(平面工程藍圖,完整架構 + 五個場景) | 獨立 |
 | `general/powerbi/` | `/demos/powerbi/` | Plasma × Power BI 簡報 | 靜態 HTML |
 | `showchwan/demo/` | `/showchwan/demo/` | 秀傳醫院專案:四家分院資料彙整 | A + C 混合 |
 | `showchwan-oracle/oracle/` | `/showchwan/oracle/`;單頁版 `/showchwan-oracle/` | 秀傳 Oracle 減壓故事 | B 的分叉 |

@@ -39,7 +39,7 @@ const SENTINEL: Head = {
 }
 const K8S: Head = {
   key: "k8s", tab: "為什麼 K8s", lines: ["Kubernetes", "一張圖看懂"],
-  lead: <>請求怎麼進來、爆量時自動擴充、Pod 掛了自動補、新版不停機上線、統一監控：一張立體架構圖，分五個流程看。</>,
+  lead: <>請求怎麼進來、爆量時自動擴充、Pod 掛了自動補、新版不停機上線、統一監控：完整架構加五個場景，一個一個看。</>,
 }
 const TECH: Head = {
   key: "tech", tab: "技術人員", lines: ["Plasma 元件", "逐一說明"],
