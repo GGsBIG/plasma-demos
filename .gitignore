@@ -9,3 +9,6 @@ dist-single/
 .env.*
 release/
 上傳WordPress/
+
+# Plasma 原始碼(內部、不公開),只供本機參考
+plasma-source-code/

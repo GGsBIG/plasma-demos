@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Informix 轉型效益說明（Plasma 版）</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    width: 2000px; height: 1000px; overflow: hidden; position: relative;
+    font-family: "PingFang TC", "Heiti TC", sans-serif; color: #222;
+  }
+  header {
+    position: absolute; left: 20px; right: 30px; top: 14px; height: 66px;
+    border-bottom: 2px solid #c8c8c8; display: flex; justify-content: space-between; align-items: center;
+  }
+  header h1 { margin: 0; font-size: 44px; font-weight: 700; color: #111; }
+  header .brand { font-size: 44px; font-weight: 800; letter-spacing: 2px; color: #111; }
+  .watermark {
+    position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+    width: 620px; height: 620px; border-radius: 50%; border: 70px solid #f4f4f4; box-sizing: border-box;
+  }
+  .watermark::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 150px; height: 150px;
+    transform: translate(-50%, -50%); border-radius: 50%; background: #f4f4f4;
+  }
+  ol { position: absolute; left: 120px; right: 120px; top: 150px; margin: 0; padding: 0; list-style: none; }
+  li { margin-bottom: 40px; }
+  h2 {
+    display: inline-block; margin: 0 0 10px; font-size: 31px; font-weight: 700; color: #111;
+    border-bottom: 2.5px solid #111; padding-bottom: 2px;
+  }
+  h2 em { font-style: normal; color: #e0101e; }
+  p { margin: 0; font-size: 27px; line-height: 1.5; color: #333; }
+</style>
+</head>
+<body>
+  <header><h1>Informix 轉型效益說明</h1><span class="brand">PLASMA</span></header>
+  <div class="watermark"></div>
+  <ol>
+    <li>
+      <h2>1. <em>延續既有投資</em>，來源系統不用改程式</h2>
+      <p>Informix 只要開一組唯讀帳號，不用改程式。Plasma 的 SQL 全面唯讀，任何寫入指令都會在執行前被擋下，不會動到來源資料。</p>
+    </li>
+    <li>
+      <h2>2. <em>異動即時同步</em>，延遲看得到，斷線自動恢復</h2>
+      <p>來源每一筆新增、更新、刪除，都即時套用到工作區副本，不用手動觸發。每筆變更都記錄來源時間、擷取時間與延遲；暫時斷線時會自動恢復。</p>
+    </li>
+    <li>
+      <h2>3. <em>下游讀副本</em>，不必每次回頭查 Informix</h2>
+      <p>應用程式讀工作區副本或 Materialized View 的快照，不必每次直接查詢 Informix。Materialized View 同步失敗時，仍可讀取上一版資料。</p>
+    </li>
+    <li>
+      <h2>4. <em>一種 SQL</em>，跨多種資料庫整合</h2>
+      <p>支援 Oracle、SQL Server、PostgreSQL、MySQL／MariaDB、Informix、Db2 for i。一個查詢就能 join 不同資料庫的表。</p>
+    </li>
+    <li>
+      <h2>5. <em>多種交付方式</em>，權限可設到期、可隨時收回</h2>
+      <p>小量資料走 HTTP API；完整資料集用 Blueprint 寫進目標資料表；持續同步用 Sink 寫進 PostgreSQL；<br>AI 透過 MCP 只能呼叫事先寫好的查詢工具。每個使用端各一組憑證，刪除即失效。</p>
+    </li>
+  </ol>
+</body>
+</html>

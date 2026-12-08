@@ -1,0 +1,27 @@
+{
+  "name": "@plasma-demos/iso-story",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "等角捲動敘事引擎(醫院、金融業情境共用):app 只提供 steps.ts 內容,呼叫 mountIsoStory(steps)",
+  "exports": {
+    ".": "./src/index.tsx",
+    "./assets/*": "./src/assets/*",
+    "./brainNet": "./src/brainNet.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@plasma-demos/design": "*",
+    "lucide-react": "^0.460.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

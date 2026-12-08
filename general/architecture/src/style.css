@@ -1,0 +1,180 @@
+:root {
+  --ink: #111111;
+  --red: #b42622;
+  --paper: #ffffff;
+  --line: rgb(17 17 17 / 0.18);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sans: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+
+/* ---------- 版面 ---------- */
+.app { height: 100dvh; display: flex; flex-direction: column; }
+.top { flex: none; height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 20px; border-top: 6px solid var(--red); border-bottom: 1px solid var(--line); }
+.top-logo { height: 18px; display: block; }
+.top-title { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; padding-left: 16px; border-left: 1px solid var(--line); }
+.stage { flex: 1; min-height: 0; display: flex; justify-content: center; padding: 8px 12px 0; }
+.dg { width: 100%; height: 100%; max-width: 1760px; min-width: 0; display: block; }
+
+.phases { flex: none; display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--line); }
+.phases button { position: relative; display: flex; align-items: baseline; gap: 10px; min-height: 56px; padding: 14px 18px 12px; background: none; border: 0; border-left: 1px solid var(--line); cursor: pointer; text-align: left; touch-action: manipulation; }
+.phases button.all { border-left: 0; }
+.phases .short { display: none; }
+.phases .num { font-family: var(--mono); font-size: 12px; opacity: 0.5; }
+.phases .lbl { font-size: 14px; font-weight: 600; opacity: 0.55; transition: opacity 200ms var(--ease); }
+.phases button[aria-pressed="true"] .lbl, .phases button[aria-pressed="true"] .num { opacity: 1; }
+.phases button[aria-pressed="true"] .num { color: var(--red); }
+.phases button:hover .lbl { opacity: 0.9; }
+.phases button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.track { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: transparent; transition: background-color 200ms var(--ease); }
+button[aria-pressed="true"] .track { background: var(--red); }
+
+/* ---------- 線條 ---------- */
+.ink { fill: none; stroke: var(--ink); stroke-linecap: square; stroke-linejoin: miter; }
+.fw { fill: var(--paper); }
+.s1 { stroke-width: 1.5; }
+.s2 { stroke-width: 1; }
+.s3 { stroke-width: 0.6; stroke-opacity: 0.62; }
+.hid { stroke-dasharray: 3 2.5; stroke-linecap: butt; }
+.dot { fill: var(--ink); }
+.redfill { fill: var(--red); }
+.hatchline { stroke: var(--ink); stroke-width: 0.6; stroke-opacity: 0.5; }
+.grid-minor { fill: none; stroke: var(--ink); stroke-width: 0.4; stroke-opacity: 0.045; }
+.grid-major { fill: none; stroke: var(--ink); stroke-width: 0.5; stroke-opacity: 0.08; }
+.arrhead { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+
+/* ---------- 文字 ---------- */
+.dg text { fill: var(--ink); font-family: var(--sans); }
+.dg .t { font-size: 15px; font-weight: 650; letter-spacing: 0.005em; }
+.dg .t2 { font-size: 13.5px; font-weight: 500; }
+.dg .m { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.1em; fill-opacity: 0.68; }
+/* 接線標籤與底座註記:要讀的小字 */
+.dg .lab { font-size: 10.5px; letter-spacing: 0.08em; fill-opacity: 0.85; }
+.dg .tiny { font-size: 7px; letter-spacing: 0.06em; }
+.dg .code { font-family: var(--mono); font-size: 8.2px; }
+.dg .dim { fill-opacity: 0.42; }
+.dg .tag { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.22em; }
+.dg .tb { font-size: 22px; font-weight: 800; letter-spacing: 0.26em; }
+
+/* ---------- 方塊上的小方塊、指示燈、游標 ---------- */
+.mark { fill: var(--paper); stroke: var(--ink); stroke-width: 1; transition: fill 240ms var(--ease), stroke 240ms var(--ease); }
+.led { fill: var(--paper); stroke: var(--ink); stroke-width: 0.8; }
+.cursor { fill: var(--ink); animation: blink 1.06s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.snap { fill: var(--red); opacity: 0; }
+
+/* ---------- 開場:每個元件由左往右畫出來,接線沿路徑描出來 ---------- */
+.node { animation: wipe 0.9s var(--ease) backwards; }
+@keyframes wipe {
+  from { clip-path: inset(-14px calc(100% + 16px) -14px -14px); }
+  to { clip-path: inset(-14px -14px -14px -14px); }
+}
+.wire .base { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-dasharray: 1 1; stroke-dashoffset: 0; animation: drawin 1.1s var(--ease) backwards; transition: stroke-width 200ms var(--ease); }
+.wire .cdc-o { stroke-width: 4.6; }
+.wire .cdc-i { fill: none; stroke: var(--paper); stroke-width: 2.1; animation: appear 0.4s linear backwards; }
+.wire .wl, .jdot { animation: appear 0.5s linear backwards; }
+.jdot { fill: var(--ink); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes drawin { from { stroke-dashoffset: 1; } }
+@keyframes appear { from { opacity: 0; } }
+
+/* 選了某個流程:不相關的元件與接線淡成灰白,外框容器保留一點輪廓 */
+.node, .wire, .jdot { transition: opacity 450ms var(--ease); }
+.node.dim, .wire.dim, .jdot.dim { opacity: 0.13; }
+.node.ctx.dim { opacity: 0.35; }
+
+/* 滑鼠移到元件上:相連的線加粗 */
+.wire.hl .base { stroke-width: 2.4; }
+.wire.hl .cdc-o { stroke-width: 6; }
+
+/* ---------- 資料流動:紅色短線沿接線移動 ---------- */
+.flow { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-dasharray: 7 17; stroke-linecap: butt; opacity: 0; transition: opacity 300ms linear; pointer-events: none; }
+@keyframes run { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.ph-connect .w-connect .flow,
+.ph-cdc .w-cdc .flow,
+.ph-docs .w-docs .flow,
+.ph-ask .w-ask .flow,
+.ph-share .w-share .flow { opacity: 1; animation: run 0.55s linear infinite; }
+/* AI 提問:前半段問題往內走,後半段結果往回走 */
+.ph-ask.h1 .w-ask .flow { animation-direction: reverse; }
+
+/* 進行中的段落:相關元件左上的小方塊轉紅 */
+.ph-connect .on-connect .mark,
+.ph-cdc .on-cdc .mark,
+.ph-docs .on-docs .mark,
+.ph-ask .on-ask .mark,
+.ph-share .on-share .mark { fill: var(--red); stroke: var(--red); }
+
+/* 01 連線:來源資料庫指示燈閃、worker 運算 */
+.ph-connect .on-connect .cyl .led,
+.ph-cdc .on-cdc .cyl .led { fill: var(--red); stroke: var(--red); animation: blink 0.5s steps(2, jump-none) infinite; }
+.bar { fill: var(--ink); fill-opacity: 0.75; transform-box: fill-box; transform-origin: 50% 100%; }
+.ph-connect .on-connect .bar,
+.ph-ask .on-ask .bar { animation: pump 0.7s ease-in-out infinite alternate; }
+.ph-connect .on-connect .worker .led,
+.ph-ask .on-ask .worker .led { fill: var(--red); stroke: var(--red); }
+@keyframes pump { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+.ph-connect .on-connect .pnode,
+.ph-ask .on-ask .pnode { stroke: var(--red); }
+
+/* 02 CDC:新的資料檔一格格寫進來,多一個快照 */
+.ph-cdc .on-cdc .tile.new .tbox { stroke: var(--red); stroke-width: 1.4; animation: tilein 0.6s var(--ease) backwards; animation-delay: inherit; }
+.tile.new { animation-delay: 0s; }
+.ph-cdc .on-cdc .tile.new { animation: none; }
+.ph-cdc .on-cdc .snap { opacity: 1; animation: pop 0.5s var(--ease) 1.6s backwards; transform-box: fill-box; transform-origin: center; }
+@keyframes tilein { from { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes pop { from { transform: scale(0); } }
+
+/* 03 文件 → 知識:知識卡依序出現,關聯線一條條連起來 */
+.ph-docs .on-docs .kbox { stroke: var(--red); animation: tilein 0.5s var(--ease) backwards; animation-delay: inherit; }
+.kcard { animation-delay: 0s; }
+.ph-docs .on-docs .kedge { stroke: var(--red); stroke-opacity: 0.9; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw 0.7s var(--ease) forwards; animation-delay: inherit; }
+.ph-docs .on-docs .knode { stroke: var(--red); }
+.ph-ask .on-ask .knode:nth-of-type(4) { stroke: var(--red); }
+.ph-docs .on-docs .doc .ink.s1 { stroke: var(--red); }
+
+/* 04 AI 提問:問題框轉紅;後半段答案一行行寫出來 */
+.ph-ask .on-ask .qbox { stroke: var(--red); stroke-width: 1.4; }
+.ph-ask.h0 .on-ask .aline { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.ph-ask.h1 .on-ask .aline { stroke: var(--red); stroke-opacity: 1; stroke-width: 1; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw 0.6s var(--ease) forwards; }
+
+/* 05 發布:資料產品蓋上紅標籤,BI 圖表重新長出來 */
+.ph-share .on-share .prod.pub .pbox,
+.ph-share .on-share .prod.pub .tag { stroke: var(--red); stroke-width: 1.4; }
+.ph-share .on-share .prod.pub .tag { fill: var(--red); }
+.bi-bar { transform-box: fill-box; transform-origin: 50% 100%; }
+.ph-share .on-share .bi-bar { animation: pump 0.9s var(--ease) backwards; }
+.ph-share .on-share .bi-line { stroke: var(--red); stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw 1.4s var(--ease) 0.4s forwards; }
+.ph-share .on-share.cyl .led,
+.ph-share .on-share .cyl .led { fill: var(--red); stroke: var(--red); }
+.ph-share .on-share .bolt { stroke: var(--red); }
+
+/* ---------- 手機 ---------- */
+.now { display: none; }
+@media (max-width: 760px) {
+  .app { height: auto; min-height: 100dvh; }
+  .top { position: sticky; top: 0; z-index: 2; background: var(--paper); height: 56px; padding: 0 14px; }
+  .top-title { font-size: 14px; padding-left: 12px; }
+  .stage { display: block; padding: 6px 4px 0; }
+  .dg { width: 100%; height: auto; }
+  .phases { position: sticky; bottom: 0; z-index: 2; background: var(--paper); grid-template-columns: repeat(6, 1fr); padding-bottom: env(safe-area-inset-bottom); }
+  .phases .all .num { display: none; }
+  .phases .all .short { display: inline; font-size: 13px; font-weight: 600; }
+  .phases button[aria-pressed="true"] .short { color: var(--red); }
+  .phases button { min-height: 48px; padding: 12px 0 10px; justify-content: center; }
+  .phases .lbl { display: none; }
+  .phases .num { font-size: 13px; }
+  .dg .lab { font-size: 9.5px; }
+  .now { display: block; grid-column: 1 / -1; order: -1; padding: 10px 16px 0; font-size: 14px; font-weight: 600; min-height: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node, .wire .base, .wire .cdc-i, .wire .wl, .jdot { animation: none !important; }
+  .wire .base { stroke-dashoffset: 0; }
+  .flow { animation: none !important; }
+  .bar, .bi-bar, .snap, .kbox, .kedge, .tbox, .aline, .bi-line, .cursor, .led { animation: none !important; }
+  .kedge, .aline, .bi-line { stroke-dashoffset: 0 !important; }
+}

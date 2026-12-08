@@ -1,0 +1,166 @@
+/* @plasma-demos/design 元件樣式。顏色都有 fallback,不引入 tokens.css 也能用;
+   想調色就在外層覆寫 --term-bg、--term-fg、--term-dim、--red、--term-ok。 */
+
+.pd-mono {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Scramble ───────────────────────────────────────────── */
+.pd-scramble {
+  white-space: pre;
+}
+.pd-scramble.pd-mono {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace);
+}
+/* 中文模式:亂碼與中文疊在同一格交叉淡換,寬度取兩者較寬的 */
+.pd-scramble-swap {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+.pd-scramble-swap > * {
+  grid-area: 1 / 1;
+}
+.pd-scramble-swap > .pd-scramble-to {
+  font-family: inherit;
+}
+/* 外層有指定 mono 時,中文仍用內文字體 */
+.pd-scramble.pd-mono .pd-scramble-to {
+  font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+/* ── TermCard ───────────────────────────────────────────── */
+.pd-term {
+  --_bg: var(--term-bg, #1d1b18);
+  --_fg: var(--term-fg, #efe6d6);
+  --_dim: var(--term-dim, #8a8072);
+  --_red: var(--red, #b42622);
+  --_ok: var(--term-ok, var(--term-fg, #efe6d6));
+  position: relative;
+  overflow: hidden;
+  background: var(--_bg);
+  color: var(--_fg);
+  border-radius: 12px;
+  padding: 14px 16px 16px;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace);
+  font-size: 14px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.pd-term-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--_red);
+  opacity: 0;
+  pointer-events: none;
+}
+.pd-term-head {
+  position: relative;
+  color: var(--_dim);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--_fg) 14%, transparent);
+}
+.pd-term-body {
+  position: relative;
+}
+.pd-term-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0 1ch;
+}
+.pd-term-ts {
+  color: var(--_dim);
+  flex: none;
+}
+.pd-term-ps {
+  color: var(--_red);
+  flex: none;
+}
+.pd-term-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pd-term-res {
+  flex: none;
+  margin-left: auto;
+  padding-left: 2ch;
+  white-space: pre;
+  opacity: 0;
+  transition: opacity var(--t-state, 320ms) var(--ease, cubic-bezier(.2, .7, .2, 1));
+}
+.pd-term-res.pd-on { opacity: 1; }
+.pd-term-res.pd-instant, .pd-reduced .pd-term-res { transition: none; }
+.pd-term-ok {
+  color: var(--_ok);
+}
+.pd-k-comment {
+  color: var(--_dim);
+  /* 註解行可以放中文,用內文字體,不參與等寬對齊 */
+  font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+.pd-t-fg { color: var(--_fg); }
+.pd-t-dim { color: var(--_dim); }
+.pd-t-red { color: var(--_red); }
+.pd-t-ok { color: var(--_ok); }
+/* 墨底上的 logo 紅太暗,錯誤行提亮一點(仍是同一個紅,疊淺色) */
+.pd-term .pd-t-red {
+  color: color-mix(in srgb, var(--_red) 70%, #fff 30%);
+}
+.pd-term .pd-term-ps {
+  color: color-mix(in srgb, var(--_red) 70%, #fff 30%);
+}
+.pd-ghost {
+  opacity: 0;
+}
+.pd-cursor {
+  color: color-mix(in srgb, var(--_red, #b42622) 70%, #fff 30%);
+  margin-left: 1px;
+  animation: pd-blink 1s steps(1, end) infinite;
+}
+.pd-reduced .pd-cursor {
+  animation: none;
+}
+@keyframes pd-blink {
+  50% { opacity: 0; }
+}
+
+.pd-term-table {
+  border-collapse: collapse;
+  margin: 6px 0 2px 2ch;
+  font-size: 0.93em;
+}
+.pd-term-table th,
+.pd-term-table td {
+  padding: 2px 1.5ch;
+  border: 1px solid color-mix(in srgb, var(--_fg) 22%, transparent);
+  white-space: pre;
+}
+.pd-term-table th {
+  color: var(--_dim);
+  font-weight: 400;
+}
+.pd-a-l { text-align: left; }
+.pd-a-r { text-align: right; }
+
+@media (max-width: 767px) {
+  .pd-term {
+    font-size: 13px;
+    padding: 12px 12px 14px;
+  }
+  .pd-term-table {
+    margin-left: 0;
+  }
+  .pd-col-m-hide {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-cursor {
+    animation: none;
+  }
+}

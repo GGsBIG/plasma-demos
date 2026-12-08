@@ -21,7 +21,7 @@ Plasma connects heterogeneous databases read-only, understands each source's sch
 
 ## Operating Context
 - Shown in sales meetings, then sent as a link. Linked from the /demos/ hub page.
-- Delivered as static files inside a WordPress-hosted folder (hub/build.sh packages the zip).
+- Delivered as static files inside a WordPress-hosted folder (scripts/build-sites.sh packages the zip).
 - Presenter uses keyboard (← → / space) or the on-screen controls; autoplay exists for unattended viewing.
 
 ## Capabilities and Constraints

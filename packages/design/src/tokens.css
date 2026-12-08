@@ -1,0 +1,24 @@
+/* 設計 tokens(docs/team/design-direction.md §3.2、§3.4)。數值與 tokens.ts 一致。 */
+:root {
+  --ink: #211e1b;
+  --red: #b42622;
+  --red-deep: #8f1d1a;
+  --stage-paper: #f5f0e7;
+  --stage-card: #fbf8f2;
+  --line: #ddd2c0;
+  --muted: #6b6359;
+  --term-bg: #1d1b18;
+  --term-fg: #efe6d6;
+  --term-dim: #8a8072;
+  --ok: #2f7d4f;
+
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-micro: 160ms;
+  --t-state: 320ms;
+  --t-enter: 600ms;
+  --t-drop: 850ms;
+  --t-camera: 1300ms;
+  --t-wipe: 360ms;
+}

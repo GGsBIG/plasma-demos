@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Informix Modernization Solution (Plasma)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { width: 2000px; height: 1040px; overflow: hidden; font-family: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", sans-serif; }
+  svg text { font-family: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", sans-serif; }
+</style>
+</head>
+<body>
+<svg width="2000" height="1040" viewBox="0 0 2000 1040" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b5b5b5"/>
+    </marker>
+    <linearGradient id="dbTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5a5a5a"/><stop offset="1" stop-color="#1e1e1e"/>
+    </linearGradient>
+    <linearGradient id="dbSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a2a2a"/><stop offset="0.5" stop-color="#4a4a4a"/><stop offset="1" stop-color="#1a1a1a"/>
+    </linearGradient>
+    <linearGradient id="dbSide2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a2a4a"/><stop offset="0.5" stop-color="#5d4a70"/><stop offset="1" stop-color="#2a1d36"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="3" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- 標題 -->
+  <text x="52" y="72" font-size="44" font-weight="700" fill="#111">Informix Modernization Solution</text>
+  <text x="1968" y="74" font-size="44" font-weight="800" fill="#111" text-anchor="end" letter-spacing="2">PLASMA</text>
+  <line x1="48" y1="96" x2="1968" y2="96" stroke="#bdbdbd" stroke-width="2"/>
+
+  <!-- Source DB：Informix -->
+  <g>
+    <path d="M70,320 L70,490 A110,34 0 0 0 290,490 L290,320" fill="url(#dbSide)"/>
+    <g stroke="#e0301e" stroke-width="3" fill="none" opacity="0.85">
+      <path d="M70,375 A110,34 0 0 0 290,375"/>
+      <path d="M70,430 A110,34 0 0 0 290,430"/>
+    </g>
+    <ellipse cx="180" cy="320" rx="110" ry="34" fill="url(#dbTop)" stroke="#e0301e" stroke-width="3"/>
+    <ellipse cx="180" cy="320" rx="62" ry="18" fill="none" stroke="#777" stroke-width="2"/>
+    <circle cx="180" cy="498" r="5" fill="#e0301e"/>
+  </g>
+  <rect x="88" y="550" width="184" height="96" fill="#555" filter="url(#sh)"/>
+  <text x="180" y="582" font-size="22" fill="#fff" text-anchor="middle">Source DB</text>
+  <text x="180" y="610" font-size="22" fill="#fff" text-anchor="middle">Informix</text>
+  <text x="180" y="636" font-size="18" fill="#ddd" text-anchor="middle">Read-only account</text>
+
+  <!-- CDC Agent -->
+  <rect x="308" y="398" width="112" height="46" fill="#c8102e"/>
+  <text x="364" y="428" font-size="19" fill="#fff" text-anchor="middle">CDC Agent</text>
+
+  <!-- Plasma 外框 -->
+  <rect x="455" y="190" width="1100" height="460" rx="18" fill="#fff" stroke="#b5b5b5" stroke-width="5"/>
+  <rect x="480" y="215" width="1050" height="410" rx="12" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <!-- Plasma 標誌：簡單幾何點 -->
+  <g transform="translate(532,254)">
+    <circle r="24" fill="none" stroke="#c8102e" stroke-width="6"/>
+    <circle r="8" fill="#c8102e"/>
+  </g>
+  <text x="572" y="270" font-size="42" font-weight="800" fill="#222" letter-spacing="1">PLASMA</text>
+  <text x="760" y="268" font-size="22" fill="#666">Workspace</text>
+
+  <!-- CDC Agent 箭頭（畫在外框之後才不會被蓋住） -->
+  <line x1="420" y1="421" x2="510" y2="421" stroke="#b5b5b5" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Streaming Source -->
+  <rect x="512" y="383" width="160" height="76" fill="#ffc20e"/>
+  <text x="592" y="415" font-size="20" fill="#111" text-anchor="middle">Streaming</text>
+  <text x="592" y="443" font-size="20" fill="#111" text-anchor="middle">Source</text>
+  <line x1="592" y1="459" x2="592" y2="548" stroke="#b5b5b5" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="507" y="552" width="170" height="52" fill="#555"/>
+  <text x="592" y="584" font-size="18" fill="#fff" text-anchor="middle">Change Log · Lag</text>
+  <line x1="672" y1="421" x2="726" y2="421" stroke="#b5b5b5" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- 工作區副本 -->
+  <rect x="730" y="308" width="220" height="228" rx="12" fill="none" stroke="#222" stroke-width="2.5" stroke-dasharray="9 6"/>
+  <text x="840" y="296" font-size="20" fill="#333" text-anchor="middle">Workspace Copies</text>
+  <rect x="760" y="332" width="160" height="46" fill="#ffc20e"/>
+  <text x="840" y="362" font-size="19" fill="#111" text-anchor="middle">cdc_table_a</text>
+  <rect x="760" y="398" width="160" height="46" fill="#ffc20e"/>
+  <text x="840" y="428" font-size="19" fill="#111" text-anchor="middle">cdc_table_b</text>
+  <rect x="760" y="464" width="160" height="46" fill="#ffc20e"/>
+  <text x="840" y="494" font-size="19" fill="#111" text-anchor="middle">cdc_table_c</text>
+  <text x="840" y="560" font-size="16" fill="#666" text-anchor="middle">Primary key: Upsert</text>
+  <text x="840" y="582" font-size="16" fill="#666" text-anchor="middle">No key: Append Only</text>
+  <line x1="950" y1="421" x2="1006" y2="421" stroke="#b5b5b5" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- View -->
+  <rect x="1010" y="308" width="490" height="228" rx="12" fill="none" stroke="#222" stroke-width="2.5" stroke-dasharray="9 6"/>
+  <text x="1255" y="296" font-size="20" fill="#333" text-anchor="middle">View</text>
+  <polygon points="1110,371 1180,421 1110,471 1040,421" fill="#fff" stroke="#bbb" stroke-width="2"/>
+  <text x="1110" y="430" font-size="24" fill="#222" text-anchor="middle">SQL</text>
+  <line x1="1180" y1="421" x2="1236" y2="355" stroke="#b5b5b5" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1180" y1="421" x2="1236" y2="421" stroke="#b5b5b5" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1180" y1="421" x2="1236" y2="487" stroke="#b5b5b5" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="1240" y="332" width="230" height="46" fill="#c8102e"/>
+  <text x="1355" y="362" font-size="19" fill="#fff" text-anchor="middle">Standard</text>
+  <rect x="1240" y="398" width="230" height="46" fill="#c8102e"/>
+  <text x="1355" y="428" font-size="19" fill="#fff" text-anchor="middle">Materialized</text>
+  <rect x="1240" y="464" width="230" height="46" fill="#c8102e"/>
+  <text x="1355" y="494" font-size="19" fill="#fff" text-anchor="middle">Parameterized</text>
+
+  <!-- 出口箭頭 -->
+  <line x1="1500" y1="421" x2="1600" y2="421" stroke="#b5b5b5" stroke-width="2.5"/>
+  <line x1="1600" y1="421" x2="1666" y2="300" stroke="#b5b5b5" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1600" y1="421" x2="1666" y2="421" stroke="#b5b5b5" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1600" y1="421" x2="1666" y2="542" stroke="#b5b5b5" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- 目的地 -->
+  <g filter="url(#sh)">
+    <rect x="1670" y="258" width="290" height="84" fill="#555"/>
+    <rect x="1670" y="379" width="290" height="84" fill="#555"/>
+    <rect x="1670" y="500" width="290" height="84" fill="#555"/>
+  </g>
+  <text x="1815" y="292" font-size="22" fill="#fff" text-anchor="middle">Target Tables</text>
+  <text x="1815" y="322" font-size="18" fill="#ddd" text-anchor="middle">via Blueprint</text>
+  <text x="1815" y="413" font-size="22" fill="#fff" text-anchor="middle">PostgreSQL</text>
+  <text x="1815" y="443" font-size="18" fill="#ddd" text-anchor="middle">via Streaming Sink</text>
+  <text x="1815" y="534" font-size="22" fill="#fff" text-anchor="middle">Apps · AI</text>
+  <text x="1815" y="564" font-size="16" fill="#ddd" text-anchor="middle">HTTP API / Data Products / MCP</text>
+
+  <!-- 元件說明 -->
+  <path d="M76,762 L98,776 L76,790 L82,776 z" fill="#111"/>
+  <text x="112" y="788" font-size="34" fill="#111">Components</text>
+
+  <g font-size="25" fill="#222">
+    <!-- 卡片 1 -->
+    <rect x="60" y="822" width="360" height="190" fill="#f0f0f0"/>
+    <rect x="84" y="852" width="18" height="18" fill="#e0101e"/>
+    <text x="122" y="871" font-size="29" font-weight="700" fill="#111">CDC Agent</text>
+    <text x="84" y="928">Captures inserts, updates</text>
+    <text x="84" y="972">and deletes from Informix</text>
+    <!-- 卡片 2 -->
+    <rect x="440" y="822" width="360" height="190" fill="#f0f0f0"/>
+    <rect x="464" y="852" width="18" height="18" fill="#e0101e"/>
+    <text x="502" y="871" font-size="29" font-weight="700" fill="#111">Streaming Source</text>
+    <text x="464" y="928">Applies each change to</text>
+    <text x="464" y="972">workspace copies, with lag</text>
+    <!-- 卡片 3 -->
+    <rect x="820" y="822" width="360" height="190" fill="#f0f0f0"/>
+    <rect x="844" y="852" width="18" height="18" fill="#e0101e"/>
+    <text x="882" y="871" font-size="29" font-weight="700" fill="#111">View</text>
+    <text x="844" y="928">Shapes data with SQL</text>
+    <text x="844" y="972">Joins across databases</text>
+    <!-- 卡片 4 -->
+    <rect x="1200" y="822" width="360" height="190" fill="#f0f0f0"/>
+    <rect x="1224" y="852" width="18" height="18" fill="#e0101e"/>
+    <text x="1262" y="871" font-size="29" font-weight="700" fill="#111">Blueprint</text>
+    <text x="1224" y="928">Writes to target tables</text>
+    <text x="1224" y="972">Scheduled or triggered</text>
+    <!-- 卡片 5 -->
+    <rect x="1580" y="822" width="388" height="190" fill="#f0f0f0"/>
+    <rect x="1604" y="852" width="18" height="18" fill="#e0101e"/>
+    <text x="1642" y="871" font-size="29" font-weight="700" fill="#111">Access Control</text>
+    <text x="1604" y="928">One credential per consumer</text>
+    <text x="1604" y="972">Expiry date, instant revoke</text>
+  </g>
+</svg>
+</body>
+</html>

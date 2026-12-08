@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "上傳WordPress/**",
+      "release/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/team/finance/slides/plasma-informix-benefits.html"
+        ],
+        "createdAt": "2026-12-04T01:52:21.600Z",
+        "reason": "Plasma engineer: h2 border-bottom is a deliberate text underline reproducing the original Gravity slide's underlined headings, not a container edge"
+      }
+    ]
+  }
+}
