@@ -648,20 +648,15 @@ function S3Logo({ x, y, size }: { x: number; y: number; size: number }) {
 export function S3Band({ r, buckets }: { r: R; buckets: number }) {
   const { x, y, w, h } = r
   const cy = y + h / 2
-  const b = (bx: number, by: number, bw: number, bh: number, k: number) => (
-    <g key={k}>
-      <path d={`M${bx} ${by}L${bx + bw * 0.12} ${by + bh}H${bx + bw * 0.88}L${bx + bw} ${by}`} className="ink s2 fw" />
-      <ellipse cx={bx + bw / 2} cy={by} rx={bw / 2} ry={3.2} className="ink s2 fw" />
-      <path d={`M${bx + bw * 0.2} ${by + bh * 0.45}h${bw * 0.6}M${bx + bw * 0.24} ${by + bh * 0.7}h${bw * 0.52}`} className="ink s3" />
-    </g>
-  )
-  const bx0 = x + 248, bw = 30, bstep = Math.min(64, (w - 258) / buckets)
+  const bx0 = x + 252, bs = 22, bstep = Math.min(64, (w - 258) / buckets)
   return (
     <>
       <rect x={x} y={y} width={w} height={h} className="ink s1 fw" />
       <S3Logo x={x + 9} y={cy - 13} size={26} />
       <Txt x={x + 44} y={cy + 5}>S3-Compatible Storage</Txt>
-      {Array.from({ length: buckets }, (_, i) => b(bx0 + i * bstep, cy - 8, bw, 18, i))}
+      {Array.from({ length: buckets }, (_, i) => (
+        <S3Logo key={i} x={bx0 + i * bstep} y={cy - bs / 2} size={bs} />
+      ))}
     </>
   )
 }
