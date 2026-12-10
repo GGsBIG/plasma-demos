@@ -6,11 +6,11 @@ import logo from "./assets/brobridge-logo.webp"
 const HOME = { href: "../#architecture", label: "回到 Demo 首頁" }
 
 const PHASES: { k: Ph; t: string }[] = [
-  { k: "connect", t: "唯讀連線，直接查來源" },
-  { k: "cdc", t: "Batch／CDC 同步進資料湖" },
-  { k: "docs", t: "文件整理成知識" },
-  { k: "ask", t: "AI 透過 MCP 提問" },
-  { k: "share", t: "發布給各方取用" },
+  { k: "connect", t: "唯讀連線串接資料源" },
+  { k: "cdc", t: "Batch / CDC 取得資料" },
+  { k: "docs", t: "文件整理成知識圖譜" },
+  { k: "ask", t: "透過 MCP 串接 Agent" },
+  { k: "share", t: "資料發布給各方取用" },
 ]
 /** 線條畫完之後才加上箭頭 */
 const BUILD_MS = 5200
@@ -99,7 +99,7 @@ function Diagram({ layout, phase, half, ready }: { layout: Layout; phase: number
   const n = layout.nodes.length
   return (
     <svg className={`dg ph-${ph} h${half}${focus ? " focus" : ""}`} viewBox={`0 0 ${layout.w} ${layout.h}`} role="img"
-      aria-label="Plasma 架構:資料庫與文件從左邊接入,平台內有工作區、查詢引擎、Iceberg 資料表、知識庫與資料目錄,右邊是 AI 助理、BI、其他工作區與目標資料庫,底下是 Kubernetes 與 S3 儲存"
+      aria-label="Plasma 架構:資料庫與文件從左邊接入,平台內有工作區、查詢引擎、Iceberg 資料表、知識庫與資料目錄,右邊是 AI Agent、BI、其他工作區與目標資料庫,底下是 Kubernetes 與 S3 儲存"
       preserveAspectRatio="xMidYMin meet">
       <defs>
         <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">

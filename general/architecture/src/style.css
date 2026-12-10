@@ -178,3 +178,15 @@ button[aria-pressed="true"] .track { background: var(--red); }
   .bar, .bi-bar, .snap, .kbox, .kedge, .tbox, .aline, .bi-line, .cursor, .led { animation: none !important; }
   .kedge, .aline, .bi-line { stroke-dashoffset: 0 !important; }
 }
+
+/* ---------- Views 三種模式:01 只用 STANDARD、02 是 MATERIALIZED,用到的加深,其他淡掉 ---------- */
+.vk { transition: opacity 450ms var(--ease); }
+.vk .ink { transition: stroke-width 300ms var(--ease), stroke-opacity 300ms var(--ease); }
+.ph-connect .on-connect .vk:not(.vk-std),
+.ph-cdc .on-cdc .vk:not(.vk-mat) { opacity: 0.2; }
+.ph-connect .on-connect .vk-std .ink.s2,
+.ph-cdc .on-cdc .vk-mat .ink.s2 { stroke-width: 1.6; }
+.ph-connect .on-connect .vk-std .ink.s3,
+.ph-cdc .on-cdc .vk-mat .ink.s3 { stroke-width: 1; stroke-opacity: 1; }
+.ph-connect .on-connect .vk-std .m,
+.ph-cdc .on-cdc .vk-mat .m { fill-opacity: 1; font-weight: 700; }

@@ -141,9 +141,9 @@ export function Views({ r }: { r: R }) {
   const { x, y, w, h } = r
   const gap = 8, sw = (w - 20 - gap * 2) / 3, y0 = y + HEAD + 8, sh = h - HEAD - 16
   const kinds = [
-    { k: "STANDARD", dashed: true },
-    { k: "MATERIALIZED", hatch: true },
-    { k: "PARAMETERIZED" },
+    { k: "STANDARD", c: "std" },
+    { k: "MATERIALIZED", c: "mat" },
+    { k: "PARAMETERIZED", c: "param" },
   ]
   return (
     <Block r={r} title="Views">
@@ -152,7 +152,7 @@ export function Views({ r }: { r: R }) {
         const ty = y0 + 14
         const th = sh - 14
         return (
-          <g key={v.k}>
+          <g key={v.k} className={`vk vk-${v.c}`}>
             <Txt x={sx} y={y0 + 7} c="m">{v.k}</Txt>
             {i === 2 ? (
               <>
@@ -528,7 +528,7 @@ export function AiAssistant({ r }: { r: R }) {
   const ib = y + h - 22
   return (
     <>
-      <Window r={r} title="AI Assistant" />
+      <Window r={r} title="AI Agent" />
       <g className="q">
         <rect x={x + w - 10 - qw} y={by} width={qw} height={18} className="ink s2 fw qbox" />
         <path d={`M${x + w - 4 - qw} ${by + 7}h${qw * 0.75}M${x + w - 4 - qw} ${by + 12}h${qw * 0.45}`} className="ink s3" />
