@@ -128,10 +128,12 @@ button[aria-pressed="true"] .track { background: var(--red); }
 @keyframes tilein { from { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes pop { from { transform: scale(0); } }
 
-/* 03 文件 → 知識:知識卡依序出現,關聯線一條條連起來 */
-.ph-docs .on-docs .kbox { stroke: var(--red); animation: tilein 0.5s var(--ease) backwards; animation-delay: inherit; }
+/* 03 文件 → 知識:知識卡依序出現,關聯線一條條連起來;停在 03 時每 5 秒淡掉重畫一次 */
+.ph-docs .on-docs .kbox { stroke: var(--red); animation: kcycle 5s var(--ease) infinite backwards; animation-delay: inherit; }
 .kcard { animation-delay: 0s; }
-.ph-docs .on-docs .kedge { stroke: var(--red); stroke-opacity: 0.9; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw 0.7s var(--ease) forwards; animation-delay: inherit; }
+.ph-docs .on-docs .kedge { stroke: var(--red); stroke-opacity: 0.9; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: kdraw 5s var(--ease) infinite backwards; animation-delay: inherit; }
+@keyframes kcycle { 0% { opacity: 0; } 10%, 86% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes kdraw { 0% { stroke-dashoffset: 1; opacity: 1; } 14%, 86% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 .ph-docs .on-docs .knode { stroke: var(--red); }
 .ph-ask .on-ask .knode:nth-of-type(4) { stroke: var(--red); }
 .ph-docs .on-docs .doc .ink.s1 { stroke: var(--red); }
