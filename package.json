@@ -22,6 +22,7 @@
     "dev:ui-hospital": "npm run dev -w @plasma-demos/ui-hospital",
     "dev:ops": "npm run dev -w @plasma-demos/ops",
     "dev:k8s": "npm run dev -w @plasma-demos/k8s",
-    "dev:architecture": "npm run dev -w @plasma-demos/architecture"
+    "dev:architecture": "npm run dev -w @plasma-demos/architecture",
+    "dev:paper-to-data": "npm run dev -w @plasma-demos/paper-to-data"
   }
 }

@@ -41,6 +41,10 @@ const K8S: Head = {
   key: "k8s", tab: "為什麼 K8s", lines: ["Kubernetes", "一張圖看懂"],
   lead: <>請求怎麼進來、爆量時自動擴充、Pod 掛了自動補、新版不停機上線、統一監控：完整架構加五個場景，一個一個看。</>,
 }
+const PAPER: Head = {
+  key: "paper-to-data", tab: "紙本數位化", lines: ["從紙本檔案", "到資料平台"],
+  lead: <>每份文件走主流程，到第 4、5 步向 Profile 庫取用對應的 Profile。</>,
+}
 const TECH: Head = {
   key: "tech", tab: "技術人員", lines: ["Plasma 元件", "逐一說明"],
   lead: <>從資料庫連線、View、排程、資料產品到 MCP，說明每個元件的用途、規格與限制。</>,
@@ -66,7 +70,7 @@ const HEADS: Head[] = SHOWCHWAN
       },
       TECH,
     ]
-  : [MANUFACTURING, HOSPITAL, FINANCE, TECH, ARCH, SENTINEL, K8S]
+  : [MANUFACTURING, HOSPITAL, FINANCE, TECH, ARCH, SENTINEL, K8S, PAPER]
 const HOLD = 6500
 
 /** 入口卡:href 是首頁底下的子資料夾(秀傳網站的情境放在 /showchwan/demo/) */
@@ -84,6 +88,7 @@ const CARDS = SHOWCHWAN
       { key: "architecture", href: "architecture/", title: "架構概覽" },
       { key: "sentinel", href: "sentinel/", title: "K8s Sentinel 情境" },
       { key: "k8s", href: "k8s/", title: "為什麼需要 Kubernetes" },
+      { key: "paper-to-data", href: "paper-to-data/", title: "紙本數位化流程" },
     ]
 
 /** 主標的 text reveal:每一行有遮罩,字一個接一個從遮罩下方升上來 */

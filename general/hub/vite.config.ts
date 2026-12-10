@@ -17,6 +17,7 @@ const DEMO_DIRS: Record<string, string> = {
   views: resolve(__dirname, "../../release/demos/views"),
   sentinel: resolve(__dirname, "../../release/demos/sentinel"),
   architecture: resolve(__dirname, "../../release/demos/architecture"),
+  "paper-to-data": resolve(__dirname, "../../release/demos/paper-to-data"),
   powerbi: resolve(__dirname, "../powerbi"),
 }
 const MIME: Record<string, string> = {

@@ -48,6 +48,8 @@ echo "› K8s Sentinel 情境"
 build "$G/sentinel" "$OUT/sentinel" --base ./
 echo "› Plasma 架構概覽"
 build "$G/architecture" "$OUT/architecture" --base ./
+echo "› 從紙本檔案到資料平台"
+build "$G/paper-to-data" "$OUT/paper-to-data" --base ./
 echo "› 為什麼需要 Kubernetes"
 build "$G/k8s" "$OUT/k8s" --base ./
 echo "› Power BI 簡報"
