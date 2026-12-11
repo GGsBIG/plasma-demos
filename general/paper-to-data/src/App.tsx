@@ -9,6 +9,9 @@ const HOME = { href: "../#paper-to-data", label: "回到 Demo 首頁" }
 const BUILD_MS = 4200
 /** 自動播放:每一步停留的時間 */
 const HOLD_MS = 2000
+/** 第 18 步「完整方案」:主流程 01→08 依序點亮,每一格間隔 */
+const FINAL_TICK_MS = 1000
+const FINAL = 18
 
 type Step = {
   g: string; t: string; s: string
@@ -84,7 +87,7 @@ export function App() {
   const [auto, setAuto] = useState(true)
   useEffect(() => {
     if (!auto || !ready) return
-    const t = window.setTimeout(() => setStep((c) => (c >= STEPS.length ? 1 : c + 1)), step === 0 ? 0 : HOLD_MS)
+    const t = window.setTimeout(() => setStep((c) => (c >= STEPS.length ? 1 : c + 1)), step === 0 ? 0 : step === FINAL ? 9 * FINAL_TICK_MS - 50 : HOLD_MS)
     return () => window.clearTimeout(t)
   }, [auto, ready, step])
 
@@ -141,14 +144,34 @@ export function App() {
 
 type St = "on" | "act" | "dim" | "gone"
 
+/** 第 18 步:從第 1 步依序走到第 8 步,Profile 庫在第 4、5 步接上;走完停 2 秒,再從第 1 步重播 */
+function finalAt(k: number): Step {
+  const base = STEPS[FINAL - 1]
+  if (k >= 7) return base
+  return {
+    ...base,
+    act: m(k),
+    on: [...m(...upTo(k)), ...a(...upTo(k - 1)), ...LOWER],
+    flow: [...(k > 0 ? a(k - 1) : []), ...(k === 3 ? ["cmp"] : []), ...(k === 4 ? ["load"] : [])],
+    prog: k, pill: STEPS[k].pill, done: false,
+  }
+}
+
 function Diagram({ layout: L, step, ready }: { layout: Layout; step: number; ready: boolean }) {
+  const [k, setK] = useState(0)
+  useEffect(() => {
+    setK(0)
+    if (step !== FINAL) return
+    const t = window.setInterval(() => setK((v) => (v + 1) % 9), FINAL_TICK_MS)
+    return () => window.clearInterval(t)
+  }, [step])
   // 文件類型圖與 Profile 區不會同時出現,分開算跳線與接點
   const { built, dots } = useMemo(() => {
     const f = buildWires(L.wires.filter((w) => w.id.startsWith("fan-")))
     const o = buildWires(L.wires.filter((w) => !w.id.startsWith("fan-")))
     return { built: [...o.built, ...f.built], dots: [...o.dots, ...f.dots] }
   }, [L])
-  const S = step > 0 ? STEPS[step - 1] : null
+  const S = step === FINAL ? finalAt(k) : step > 0 ? STEPS[step - 1] : null
   const fan = !!S?.fan
   const isFan = (id: string) => id.startsWith("fan-")
   const st = (id: string): St => {
@@ -267,7 +290,7 @@ function Diagram({ layout: L, step, ready }: { layout: Layout; step: number; rea
 
       {/* 標籤 */}
       {S?.pill && prog !== undefined && (
-        <g key={`pill-${step}`} className="pop"><Pill cx={L.pillAt(prog)[0]} cy={L.pillAt(prog)[1]} text={S.pill} /></g>
+        <g key={`pill-${step}-${prog}`} className="pop"><Pill cx={L.pillAt(prog)[0]} cy={L.pillAt(prog)[1]} text={S.pill} /></g>
       )}
       {S?.noRule && <g key="norule" className="pop"><Pill cx={L.noRule[0]} cy={L.noRule[1]} text="沒有通用規則" cls="warn" /></g>}
       {S?.done && (
