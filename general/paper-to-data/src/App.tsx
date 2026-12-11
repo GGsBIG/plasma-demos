@@ -213,11 +213,11 @@ function Diagram({ layout: L, step, ready }: { layout: Layout; step: number; rea
       {/* 標題 */}
       <g className="node fixed" style={delay()}>
         <Txt x={L.hdrMain[0]} y={L.hdrMain[1]} c="t h">主流程</Txt>
-        <Txt x={L.hdrMain[0] + 66} y={L.hdrMain[1]} c="t2">每份文件走一次</Txt>
+        <Txt x={L.hdrMain[0] + 84} y={L.hdrMain[1]} c="t2">每份文件走一次</Txt>
       </g>
       <g className={`node ${st("hdrD")}`} style={delay()}>
         <Txt x={L.hdrDesign[0]} y={L.hdrDesign[1]} c="t h">Profile 設計流程</Txt>
-        <Txt x={L.hdrDesign[0] + 136} y={L.hdrDesign[1]} c="t2">每種資料類型做一次</Txt>
+        <Txt x={L.hdrDesign[0] + 196} y={L.hdrDesign[1]} c="t2">每種資料類型做一次</Txt>
       </g>
 
       {/* 時間軸 */}

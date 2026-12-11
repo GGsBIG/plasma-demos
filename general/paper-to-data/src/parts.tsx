@@ -139,21 +139,22 @@ export function StepBox({ r, tag, title, sub, icon, horiz }: { r: R; tag: string
   const { x, y, w, h } = r
   if (horiz) {
     const by = y + HEAD, bh = h - HEAD
-    const ty = by + bh / 2 - ((sub.length - 1) * 17) / 2 + 5
+    const ty = by + bh / 2 - ((sub.length - 1) * 21) / 2 + 6
     return (
       <Block r={r} title={title} tag={tag}>
         <Icon k={icon} x={x + 12} y={by + (bh - 40) / 2} />
         <line x1={x + 62} x2={x + 62} y1={by} y2={y + h} className="ink s3" />
-        {sub.map((s, i) => <Txt key={i} x={x + 74} y={ty + i * 17} c="t2">{s}</Txt>)}
+        {sub.map((s, i) => <Txt key={i} x={x + 74} y={ty + i * 21} c="t2">{s}</Txt>)}
       </Block>
     )
   }
   const iy = y + HEAD + 12
-  const sy = y + h - 12 - (sub.length - 1) * 17
+  const sy = y + h - 12 - (sub.length - 1) * 21
   return (
-    <Block r={r} title={title} tag={tag}>
+    <Block r={r} title={title}>
+      <Txt x={x + 9} y={y + HEAD + 17} c="m lab num">{tag}</Txt>
       <Icon k={icon} x={x + w / 2 - 20} y={iy} />
-      {sub.map((s, i) => <Txt key={i} x={x + w / 2} y={sy + i * 17} c="t2" a="middle">{s}</Txt>)}
+      {sub.map((s, i) => <Txt key={i} x={x + w / 2} y={sy + i * 21} c="t2" a="middle">{s}</Txt>)}
     </Block>
   )
 }
@@ -162,7 +163,7 @@ export function StepBox({ r, tag, title, sub, icon, horiz }: { r: R; tag: string
 export const textW = (s: string, px: number) => [...s].reduce((n, ch) => n + (/[　-鿿＀-￯]/.test(ch) ? px : px * 0.58), 0)
 
 export function Pill({ cx, cy, text, cls = "" }: { cx: number; cy: number; text: string; cls?: string }) {
-  const w = textW(text, 14) + 34, h = 24
+  const w = textW(text, 16.5) + 38, h = 28
   return (
     <g className={`pill ${cls}`}>
       <rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={h / 2} className="ink s1 fw" />
@@ -206,7 +207,7 @@ const CODE: { t: string; k?: string }[] = [
 
 export function CodePanel({ r, small }: { r: R; small?: boolean }) {
   const { x, y, w, h } = r
-  const lh = small ? 19 : 22
+  const lh = small ? 21 : 27
   const y0 = y + HEAD + 26
   return (
     <Block r={r} title="Profile 範例（BAML 示意）：統一發票">
@@ -276,11 +277,11 @@ export function TitleBlock({ r }: { r: R }) {
   return (
     <>
       <rect x={x} y={y} width={w} height={h} className="ink s1 fw" />
-      <path d={`M${x} ${r1}H${x + w}M${x + w * 0.62} ${r1}V${y + h}`} className="ink s3" />
+      <path d={`M${x} ${r1}H${x + w}M${x + w * 0.6} ${r1}V${y + h}`} className="ink s3" />
       <Txt x={x + 12} y={y + h * 0.4} c="tb">紙本數位化</Txt>
       <rect x={x + w - 18} y={y + 10} width={8} height={8} className="redfill" />
       <Txt x={x + 12} y={r1 + (y + h - r1) / 2 + 5} c="t2">從紙本檔案到資料平台</Txt>
-      <Txt x={x + w * 0.62 + 10} y={r1 + (y + h - r1) / 2 + 4} c="m lab">REV 2026.12</Txt>
+      <Txt x={x + w * 0.6 + 10} y={r1 + (y + h - r1) / 2 + 4} c="m lab">REV 2026.12</Txt>
     </>
   )
 }

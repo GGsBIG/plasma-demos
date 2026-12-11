@@ -49,11 +49,11 @@ const cy = (r: R) => r.y + r.h / 2
 /* ========================= 桌機 ========================= */
 
 export function desktop(): Layout {
-  const bw = 160, bh = 150, gap = 26, x0 = 69, y0 = 128
+  const bw = 178, bh = 150, gap = 14, x0 = 44, y0 = 128
   const main = MAIN.map((_, i) => ({ x: x0 + i * (bw + gap), y: y0, w: bw, h: bh }))
   const design = DESIGN.map((_, i) => ({ x: main[i].x, y: 590, w: bw, h: 130 }))
   const lib: R = { x: 640, y: 378, w: 330, h: 100 }
-  const code: R = { x: 1010, y: 378, w: 521, h: 330 }
+  const code: R = { x: 1010, y: 378, w: 521, h: 346 }
   const tlY = 100
   const bot = y0 + bh
   const wires: Wire[] = []
@@ -93,8 +93,8 @@ export function desktop(): Layout {
   chips.push({ x: 380 + FORMATS.length * 92, y: 700, w: 44, text: "…" })
 
   return {
-    w: 1600, h: 900, horiz: false, frame: true, title: { x: 1290, y: 790, w: 262, h: 80 },
-    hdrMain: [x0, 66], hdrDesign: [x0 + 120, 566],
+    w: 1600, h: 900, horiz: false, frame: true, title: { x: 1212, y: 786, w: 340, h: 86 },
+    hdrMain: [x0, 66], hdrDesign: [x0 + 120, 568],
     main, design, lib, code,
     tl: { pts: main.map((r) => [cx(r), tlY] as P), vertical: false },
     pillAt: (i) => [cx(main[i]), tlY],

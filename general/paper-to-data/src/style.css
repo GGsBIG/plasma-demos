@@ -22,8 +22,8 @@ button { font: inherit; color: inherit; }
 /* 目前步驟的標題與說明 */
 .now { flex: none; display: flex; align-items: baseline; gap: 14px; padding: 10px 20px; border-top: 1px solid var(--line); min-height: 44px; }
 .now-num { font-family: var(--mono); font-size: 12px; color: var(--red); }
-.now strong { font-size: 16px; font-weight: 700; }
-.now-sub { font-size: 14px; opacity: 0.7; }
+.now strong { font-size: 21px; font-weight: 700; }
+.now-sub { font-size: 17px; opacity: 0.7; }
 
 .phases { flex: none; display: flex; border-top: 1px solid var(--line); }
 .phases button { position: relative; display: flex; align-items: baseline; justify-content: center; gap: 10px; min-height: 40px; padding: 10px 0 8px; background: none; border: 0; cursor: pointer; touch-action: manipulation; flex: 1; }
@@ -31,10 +31,10 @@ button { font: inherit; color: inherit; }
 .grp { flex: var(--n, 1); display: flex; flex-direction: column; border-right: 1px solid var(--line); }
 .grp:last-child { border-right: 0; }
 .grp:nth-of-type(1) { --n: 8; } .grp:nth-of-type(2) { --n: 2.6; } .grp:nth-of-type(3) { --n: 5; } .grp:nth-of-type(4) { --n: 3.4; }
-.grp-name { font-size: 12px; font-weight: 600; padding: 7px 12px 0; opacity: 0.55; }
+.grp-name { font-size: 13px; font-weight: 600; padding: 7px 12px 0; opacity: 0.55; }
 .grp-btns { display: flex; }
-.phases .num { font-family: var(--mono); font-size: 13px; opacity: 0.5; }
-.phases .lbl { font-size: 14px; font-weight: 600; opacity: 0.55; transition: opacity 200ms var(--ease); }
+.phases .num { font-family: var(--mono); font-size: 15px; opacity: 0.5; }
+.phases .lbl { font-size: 15px; font-weight: 600; opacity: 0.55; transition: opacity 200ms var(--ease); }
 .phases button[aria-pressed="true"] .lbl, .phases button[aria-pressed="true"] .num { opacity: 1; }
 .phases button[aria-pressed="true"] .num { color: var(--red); font-weight: 700; }
 .phases button:hover .num, .phases button:hover .lbl { opacity: 0.9; }
@@ -57,14 +57,14 @@ button[aria-pressed="true"] .track { background: var(--red); }
 
 /* ---------- 文字 ---------- */
 .dg text { fill: var(--ink); font-family: var(--sans); }
-.dg .t { font-size: 15px; font-weight: 650; letter-spacing: 0.005em; }
-.dg .t.h { font-size: 17px; font-weight: 750; }
-.dg .t2 { font-size: 13.5px; font-weight: 500; }
+.dg .t { font-size: 19px; font-weight: 650; letter-spacing: 0.005em; }
+.dg .t.h { font-size: 23px; font-weight: 750; }
+.dg .t2 { font-size: 16.5px; font-weight: 500; }
 .dg .b { font-weight: 650; }
-.dg .m { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.1em; fill-opacity: 0.68; }
-.dg .lab { font-size: 10.5px; letter-spacing: 0.08em; fill-opacity: 0.85; }
-.dg .code { font-family: var(--mono); font-size: 11.5px; white-space: pre; }
-.dg .code.sm { font-size: 9.6px; }
+.dg .m { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; fill-opacity: 0.68; }
+.dg .lab { font-size: 14px; letter-spacing: 0.08em; fill-opacity: 0.85; }
+.dg .code { font-family: var(--mono); font-size: 14px; white-space: pre; }
+.dg .code.sm { font-size: 11.2px; }
 .dg .code.dim { fill-opacity: 0.42; }
 .dg .code .kw { fill: var(--red); font-weight: 700; }
 .dg .tb { font-size: 20px; font-weight: 800; letter-spacing: 0.2em; }
@@ -136,7 +136,7 @@ button[aria-pressed="true"] .track { background: var(--red); }
   .phases .lbl { display: none; }
   .grp { flex: none; }
   .grp-btns button { width: 40px; flex: none; }
-  .dg .lab { font-size: 9.5px; }
+  .dg .lab { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
